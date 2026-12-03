@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Щит бойца — справочник участника СВО</title>
+<style>
+:root{--bg:#0d110e;--card:#161d17;--tx:#e8ece6;--mut:#9aa89b;--ac:#c9a227;--gr:#3f6b3a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg)}body{margin:0;background:transparent;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+#intro{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 35%,rgba(54,73,58,.72),rgba(10,12,10,.96) 48%,#040504 100%);transition:opacity .8s;overflow:hidden}
+#intro:before,#intro:after{content:"";position:absolute;inset:-10%;pointer-events:none}
+#intro:before{background:radial-gradient(circle at 50% 45%,rgba(255,220,128,.14),rgba(0,0,0,0) 34%),radial-gradient(circle at 50% 60%,rgba(255,180,80,.08),rgba(0,0,0,0) 38%);mix-blend-mode:screen}
+#intro:after{background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.35) 50%,rgba(0,0,0,.7));opacity:.9}
+#intro canvas{display:block;width:100%;height:100%}
+#welcome{position:absolute;left:50%;bottom:7%;transform:translate(-50%,24px);width:min(92vw,700px);text-align:center;opacity:0;transition:opacity .95s ease,transform .95s ease;padding:22px 18px 20px;border:1px solid rgba(201,162,39,.24);border-radius:22px;background:linear-gradient(180deg,rgba(12,16,12,.46),rgba(8,10,8,.78));backdrop-filter:blur(12px);box-shadow:0 20px 60px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.03) inset}
+#welcome.on{opacity:1;transform:translate(-50%,0)}
+#introBadge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;margin-bottom:14px;border-radius:999px;border:1px solid rgba(201,162,39,.28);background:rgba(201,162,39,.08);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#e8d38f}
+#welcome h1{margin:0 0 12px;font-size:clamp(28px,7vw,56px);color:var(--ac);letter-spacing:.04em;text-shadow:0 0 24px rgba(201,162,39,.5)}
+#welcome p{margin:0 auto 18px;max-width:580px;font-size:clamp(14px,2.8vw,18px);color:#d4dccf;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+button{background:linear-gradient(180deg,#dcb949,#b98c1f);color:#111;border:0;border-radius:10px;padding:12px 28px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+button:hover{filter:brightness(1.03)}
+#skip{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;background:rgba(0,0,0,.24);color:var(--mut);border:1px solid rgba(255,255,255,.12);font-weight:500;padding:7px 12px;font-size:13px;box-shadow:none}
+header{padding:48px 20px 24px;text-align:center;border-bottom:1px solid #222}
+header h1{margin:0;font-size:clamp(26px,6vw,44px);color:var(--ac)}
+header p{color:var(--mut);max-width:640px;margin:10px auto 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid #222;z-index:5}
+nav a{color:var(--tx);text-decoration:none;white-space:nowrap;padding:6px 14px;border:1px solid #2c382d;border-radius:20px;font-size:14px}
+main{max-width:820px;margin:0 auto;padding:8px 16px 60px}
+section{margin-top:36px}
+h2{color:var(--ac);border-left:4px solid var(--gr);padding-left:12px}
+.card,details{background:var(--card);border-radius:10px;padding:14px 16px;margin:10px 0;border:1px solid #232c24}
+summary{cursor:pointer;font-weight:600}
+details p,.card p{color:var(--mut);margin:8px 0 0}
+.warn{border-color:#7a3b2e;background:#221613}
+li{margin:6px 0;color:var(--mut)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+td,th{border-bottom:1px solid #263027;padding:8px;text-align:left;font-size:14px;color:var(--mut)}th{color:var(--tx)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}label{font-size:13px;color:var(--mut);display:block}input,select{width:100%;margin-top:4px;padding:10px;border-radius:8px;border:1px solid #2c382d;background:#0d110e;color:#e8ece6;font-size:16px}h3{color:var(--tx);margin-top:20px}.hide{display:none!important}#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}header,main,footer{position:relative;z-index:1}header{background:rgba(13,17,14,.6)}main{background:rgba(13,17,14,.8);border-radius:14px;margin-top:14px}footer{background:rgba(13,17,14,.85)}.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}.pk button{all:unset;cursor:pointer;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #2c382d;background:linear-gradient(160deg,#1b251c,#121912);transition:.25s;display:block}.pk button:hover{transform:translateY(-3px);border-color:#5d7a58}.pk button.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 8px 24px rgba(201,162,39,.18)}.pk b{display:block;color:var(--tx);margin-top:6px}.pk span{font-size:13px;color:var(--mut)}.pk i{font-style:normal;font-size:28px}small.h{display:block;color:#7f917f;font-size:12px;margin-top:3px;line-height:1.35}.info{background:#101710;border-left:3px solid var(--ac);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:14px;color:var(--mut)}.info b{color:var(--tx)}.info ul{margin:6px 0;padding-left:20px}footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px;border-top:1px solid #222}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="intro">
+  <canvas id="c"></canvas>
+  <button id="skip">Пропустить</button>
+  <div id="welcome">
+    <div id="introBadge">🛡 Щит бойца</div>
+    <h1>Добро пожаловать, боец</h1>
+    <p>Справочник по правам, выплатам, документам и важным действиям перед службой и во время неё.</p>
+    <button id="enter">Войти</button>
+  </div>
+</div>
+
+<header>
+  <h1>🛡 Щит бойца</h1>
+  <p>Справочник для тех, кто собирается на службу по контракту, и для действующих участников СВО: права, статьи закона, выплаты, риски.</p>
+<div style="max-width:520px;margin:16px auto 0"><input id="q" placeholder="Поиск по справочнику…" style="width:100%;padding:12px;border-radius:8px;border:1px solid #2c382d;background:#161d17;color:#e8ece6;font-size:16px"></div></header>
+<nav><a href="#rights">Права</a><a href="#laws">Статьи</a><a href="#pay">Выплаты</a><a href="#risks">Риски</a><a href="#steps">Что делать</a><a href="#calc">Калькулятор</a><a href="#docs">Шаблоны</a><a href="#samples">Образцы бланков</a><a href="#family">Семье</a><a href="#scam">Мошенники</a><a href="#links">Ссылки</a></nav>
+<main>
+<div class="card warn"><b>Важно.</b> Суммы выплат и нормы закона меняются, а региональные условия сильно отличаются. Здесь общая ориентировка, а не юридическая консультация. Перед подписанием любых документов проверяйте актуальные данные на официальных сайтах и консультируйтесь с юристом.</div>
+
+<section id="rights"><h2>Основные права</h2>
+<details open><summary>Статус военнослужащего</summary><p>Определяется ФЗ №76-ФЗ «О статусе военнослужащих»: социальные гарантии, медицинское обеспечение, жильё, отпуска, защита семьи.</p></details>
+<details><summary>Денежное довольствие</summary><p>Регулируется ФЗ №306-ФЗ. Включает оклад по должности и званию, надбавки и выплаты за участие в боевых действиях.</p></details>
+<details><summary>Страхование жизни и здоровья</summary><p>ФЗ №52-ФЗ: обязательное госстрахование на случай гибели, увечья или ранения. Суммы индексируются, уточняйте текущие.</p></details>
+<details><summary>Статус ветерана боевых действий</summary><p>ФЗ №5-ФЗ «О ветеранах»: даёт льготы (налоговые, коммунальные, медицинские, на образование). Оформляется после подтверждения участия в боевых действиях, храните все приказы, справки и выписки.</p></details>
+<details><summary>Отсрочки по кредитам</summary><p>Для участников СВО действуют кредитные каникулы и особые условия по долгам. Подайте заявление в банк с подтверждающими документами.</p></details>
+</section>
+
+<section id="laws"><h2>Статьи, которые нужно знать</h2>
+<div class="tbl"><table>
+<tr><th>Статья УК РФ</th><th>О чём</th></tr>
+<tr><td>ст. 332</td><td>Неисполнение приказа</td></tr>
+<tr><td>ст. 333</td><td>Сопротивление начальнику или принуждение его к нарушению служебных обязанностей</td></tr>
+<tr><td>ст. 337</td><td>Самовольное оставление части (СОЧ)</td></tr>
+<tr><td>ст. 338</td><td>Дезертирство</td></tr>
+<tr><td>ст. 339</td><td>Уклонение от службы путём симуляции болезни или иным обманом</td></tr>
+<tr><td>ст. 352.1</td><td>Добровольная сдача в плен</td></tr>
+</table></div>
+<div class="card"><p>В период мобилизации, военного положения и военного времени наказания по этим статьям значительно строже. Конституция (ст. 51) даёт право не свидетельствовать против себя, а ст. 48 право на юридическую помощь. Любое дело, рапорт или допрос: сначала юрист.</p></div>
+<details><summary>Контракт: что проверить до подписи</summary><p>Срок, должность, часть, условия выплат, условия увольнения. В период СВО контракт, как правило, действует до окончания специальной операции, и досрочно расторгнуть его можно только по ограниченному списку оснований (ранение, состояние здоровья, возраст и др.). Просите копию и не подписывайте под давлением.</p></details>
+</section>
+
+<section id="pay"><h2>Выплаты</h2>
+<div class="card"><p>Ниже виды выплат. Конкретные суммы смотрите на сайте Минобороны, Госуслугах, Социального фонда и в вашем регионе: они индексируются и различаются.</p></div>
+<details open><summary>Единовременная выплата при заключении контракта</summary><p>Федеральная выплата плюс региональная (в разных субъектах РФ суммы от десятков тысяч до нескольких миллионов рублей).</p></details>
+<details><summary>Ежемесячное денежное довольствие</summary><p>Оклад и надбавки, а также ежедневные выплаты за участие в боевых действиях. В зоне СВО итоговый доход, как правило, значительно выше, чем на территории РФ.</p></details>
+<details><summary>Выплаты при ранении</summary><p>Страховые суммы по тяжести ранения, а также единовременные выплаты. Важно, чтобы ранение было задокументировано (справка о ранении, заключение ВВК).</p></details>
+<details><summary>Выплаты семье при гибели</summary><p>Страховая сумма, единовременное пособие, ежемесячная пенсия по потере кормильца, региональные выплаты и меры поддержки детей. Семья оформляет их через военкомат и Социальный фонд.</p></details>
+<details><summary>Налоги и вычеты</summary><p>Часть выплат не облагается НДФЛ. Сохраняйте расчётные листки.</p></details>
+</section>
+
+<section id="risks"><h2>Риски: честно</h2>
+<div class="card warn"><ul>
+<li><b>Жизнь и здоровье.</b> Гибель, тяжёлые ранения, контузии, инвалидность. Деньги этого не компенсируют.</li>
+<li><b>Плен и пропажа без вести.</b> Оформление статуса и выплат семье может занимать долгое время.</li>
+<li><b>Психика.</b> ПТСР, бессонница, тревога, алкоголь. Это частые последствия, обращайтесь к врачу или психологу, это не слабость.</li>
+<li><b>Юридические.</b> СОЧ, невыполнение приказа, ошибки в документах могут привести к уголовному делу.</li>
+<li><b>Бумажные.</b> Потеря документов о ранении, участии в боевых действиях, неверные записи в приказах мешают получить статус и выплаты.</li>
+<li><b>Мошенники и «посредники».</b> Не платите за «помощь с контрактом» и не передавайте коды из СМС, данные Госуслуг и банка.</li>
+<li><b>Невозвратность.</b> Контракт на время СВО нельзя просто расторгнуть. Решение принимайте обдуманно и с семьёй.</li>
+</ul></div>
+</section>
+
+<section id="steps"><h2>Что делать: чек-лист</h2>
+<div class="card"><ol>
+<li>Пройти медкомиссию и записать все хронические диагнозы.</li>
+<li>Прочитать контракт целиком, сделать копию.</li>
+<li>Заранее оформить доверенность близкому человеку на банк, имущество и документы.</li>
+<li>Решить вопрос с кредитами, алиментами, ипотекой, договориться о каникулах.</li>
+<li>Сохранять копии приказов, справок, выписок и рапортов.</li>
+<li>При ранении немедленно фиксировать его документально.</li>
+<li>Семье оставить список документов и контактов командира, военкомата, юриста.</li>
+</ol></div>
+</section>
+
+
+<section id="calc"><h2>Калькулятор дохода</h2><div class="card">
+<p>Впишите свои цифры из контракта и региональных программ, расчёт идёт только по ним.</p>
+<div class="g"><label>Оклад и надбавки в месяц, ₽<input id="c1" type="number" min="0"></label>
+<label>Выплата за день в зоне боевых действий, ₽<input id="c2" type="number" min="0"></label>
+<label>Дней в зоне за месяц<input id="c3" type="number" min="0" max="31"></label>
+<label>Месяцев службы<input id="c4" type="number" min="0" value="12"></label>
+<label>Единовременные (федеральная + региональная), ₽<input id="c5" type="number" min="0"></label>
+<label>Ежемесячные расходы семьи, ₽<input id="c6" type="number" min="0"></label></div>
+<p id="cr" style="color:var(--tx);font-weight:600"></p></div></section>
+
+<section id="docs"><h2>Генератор заявлений</h2><div class="card">
+<p><b>Как пользоваться:</b> 1) выберите документ; 2) заполните поля, под каждым написано, где взять данные; 3) текст собирается сам; 4) нажмите «Копировать», вставьте в документ, распечатайте и подпишите.</p>
+<div class="pk" id="dpick"></div>
+<div class="info" id="dinfo"></div>
+<div class="g">
+<label>ФИО<input id="f1" autocomplete="off"><small class="h">Полностью, как в паспорте (фамилия, имя, отчество).</small></label>
+<label>Дата рождения<input id="f2" placeholder="дд.мм.гггг"><small class="h">Паспорт, страница с фото.</small></label>
+<label>Адрес регистрации<input id="f3"><small class="h">Штамп «Место жительства» в паспорте или выписка о регистрации на Госуслугах.</small></label>
+<label>Паспорт (серия и номер)<input id="f4" placeholder="1234 567890"><small class="h">Первая страница паспорта: 4 цифры серии и 6 цифр номера.</small></label>
+<label><span id="l5"></span><input id="f5"><small class="h" id="h5"></small></label>
+<label><span id="l6"></span><input id="f6"><small class="h" id="h6"></small></label></div>
+<p><button id="cp">Копировать текст</button></p>
+<textarea id="out" rows="13" style="width:100%;background:#0d110e;color:#e8ece6;border:1px solid #2c382d;border-radius:8px;padding:10px;font-size:14px"></textarea>
+<p style="font-size:13px">Это шаблоны. Требования к форме могут отличаться в вашем банке, регионе или части, поэтому сверьтесь перед подачей.</p></div></section>
+
+<section id="samples"><h2>Образцы бланков от организаций</h2><div class="card">
+<p><b>Просьба ко всем:</b> если вы взяли бланк в банке, МФЦ, соцзащите или в части, сфотографируйте <b>пустой</b> бланк и передайте фото, чтобы следующие военнослужащие знали, как он выглядит и что в нём заполнять.</p>
+<div class="info"><b>Правила снимка</b><ul><li>Только пустой бланк или образец заполнения. Никаких ФИО, паспортных данных, подписей, штрихкодов с личными данными.</li><li>Вся страница в кадре, ровно, при хорошем свете, текст читается.</li><li>Укажите организацию, город и название бланка.</li></ul></div>
+<h3>ИИ-проверка фото</h3>
+<p>Выберите снимок, ИИ проверит, что это бланк, читается ли он и нет ли на фото личных данных, и подготовит подпись. Это проверка внешнего вида, а не юридическое подтверждение подлинности: окончательное решение принимает модератор сайта.</p>
+<input type="file" id="sf" accept="image/*" capture="environment">
+<img id="sp" alt="" style="display:none;max-width:100%;max-height:260px;border-radius:8px;margin-top:10px">
+<p><button id="sb">Проверить фото</button></p>
+<div id="sr" class="info" style="display:none"></div>
+<p id="sn" style="font-size:13px"></p>
+<h3>Одобренные образцы</h3><div id="gal"></div>
+<p style="font-size:13px">Проверенное фото и подпись передайте модератору сайта. Контакт модератора: <a id="contact" href="mailto:moestrogreyv@gmail.com?subject=Образец бланка" style="color:var(--ac)">moestrogreyv@gmail.com</a>. Одобренные образцы добавляются в галерею вручную.</p>
+</div></section>
+
+<section id="family"><h2>Семье участника</h2>
+<details open><summary>Если боец ранен</summary><p>Узнайте госпиталь через командира или военкомат. Просите копии: справка о ранении, выписной эпикриз, заключение ВВК. Страховая и единовременные выплаты оформляются по этим документам.</p></details>
+<details><summary>Если связь потеряна или боец пропал без вести</summary><p>Сообщите командиру части и в военный комиссариат, подайте заявление о розыске. Просите письменные ответы. Также обращайтесь в Красный Крест и к уполномоченному по правам человека.</p></details>
+<details><summary>Если боец погиб</summary><p>Получите свидетельство о смерти и извещение, обратитесь в военкомат и Социальный фонд. Положены страховая сумма, единовременное пособие, пенсия по потере кормильца, региональные меры. Не нанимайте «помощников» за предоплату.</p></details>
+<details><summary>Что оформить заранее</summary><p>Доверенность на банк и имущество, список документов, контакты командира, юриста и военкомата, доступ к счетам для оплаты ЖКХ и кредитов.</p></details>
+<h3>Личный чек-лист (сохраняется на этом устройстве)</h3><div class="card" id="cl"></div></section>
+
+<section id="scam"><h2>Защита от мошенников</h2><div class="card warn"><ul>
+<li>Никому не называйте коды из СМС и пароли Госуслуг и банка.</li>
+<li>«Звонок от командира/военкомата» с просьбой перевести деньги: прекратите разговор и перезвоните сами по известному номеру.</li>
+<li>Платные «посредники» по выплатам, статусу и контракту: законные выплаты не требуют предоплаты.</li>
+<li>Не подписывайте документы без чтения и не передавайте паспорт сомнительным лицам.</li>
+<li>Проверяйте сайты: адрес должен оканчиваться на .gov.ru или .mil.ru.</li></ul></div></section>
+<section id="links"><h2>Куда обращаться</h2><div class="card"><ul>
+<li>Минобороны РФ: mil.ru</li><li>Госуслуги: gosuslugi.ru (раздел о военной службе и выплатах)</li>
+<li>Социальный фонд России: sfr.gov.ru</li><li>Военный комиссариат по месту жительства и командир части</li>
+<li>Фонд «Защитники Отечества»: найдите официальный сайт через Госуслуги</li>
+<li>Психологическая помощь: через военный госпиталь, часть, региональный филиал фонда; в экстренной ситуации 112</li>
+<li>Юрист: бесплатная юридическая помощь участникам СВО и семьям через региональные адвокатские палаты и центры правовой помощи</li></ul></div></section>
+</main>
+<footer>Информационный справочник. Не заменяет консультацию юриста. Сведения проверяйте на официальных сайтах.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var intro=document.getElementById('intro'),cv=document.getElementById('c'),raf;
+function closeIntro(){intro.style.opacity=0;setTimeout(function(){intro.style.display='none'},800);cancelAnimationFrame(raf);if(window.startCasings)window.startCasings()}
+document.getElementById('enter').onclick=closeIntro;document.getElementById('skip').onclick=closeIntro;
+if(typeof THREE==='undefined'){document.getElementById('welcome').classList.add('on');return}
+var reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'});
+r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+r.shadowMap.enabled=!reduced;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.12;r.outputEncoding=THREE.sRGBEncoding;
+var s=new THREE.Scene();s.fog=new THREE.FogExp2(0x090b09,.065);
+var cam=new THREE.PerspectiveCamera(48,1,.1,100);
+function size(){var w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?62:46;cam.updateProjectionMatrix();cam.userData.baseZ=w<h?10.6:8.6;cam.userData.baseY=w<h?.55:.28}
+size();addEventListener('resize',size);
+
+var ec=document.createElement('canvas');ec.width=768;ec.height=384;var ex=ec.getContext('2d');
+var sky=ex.createLinearGradient(0,0,0,384);sky.addColorStop(0,'#e9e2d7');sky.addColorStop(.22,'#8f978f');sky.addColorStop(.55,'#3a433e');sky.addColorStop(1,'#111512');ex.fillStyle=sky;ex.fillRect(0,0,768,384);
+for(var i=0;i<18;i++){ex.fillStyle='rgba(255,235,195,'+(0.035+Math.random()*0.05)+')';ex.beginPath();ex.arc(Math.random()*768,Math.random()*160,14+Math.random()*60,0,6.283);ex.fill()}
+var hdr=new THREE.CanvasTexture(ec);hdr.mapping=THREE.EquirectangularReflectionMapping;hdr.encoding=THREE.sRGBEncoding;
+var pmrem=new THREE.PMREMGenerator(r);s.environment=pmrem.fromEquirectangular(hdr).texture;
+
+var amb=new THREE.HemisphereLight(0xcfd8c8,0x11120e,.85);s.add(amb);
+var key=new THREE.SpotLight(0xfff0d1,2.7,40,Math.PI/5,.65,1.1);key.position.set(1.8,6.2,6.8);key.target.position.set(0,.6,0);key.castShadow=!reduced;key.shadow.mapSize.width=1024;key.shadow.mapSize.height=1024;s.add(key,key.target);
+var rim=new THREE.DirectionalLight(0x6b89c8,.95);rim.position.set(-5.5,3.5,-4.5);s.add(rim);
+var fill=new THREE.PointLight(0x7d8c77,.7,22);fill.position.set(0,1.5,4);s.add(fill);
+var flash=new THREE.PointLight(0xffca75,0,16);flash.position.set(0,.8,2.5);s.add(flash);
+
+var floor=new THREE.Mesh(new THREE.CircleGeometry(8,64),new THREE.MeshStandardMaterial({color:0x1a1d18,roughness:.96,metalness:.02}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.1;floor.receiveShadow=!reduced;s.add(floor);
+var backWall=new THREE.Mesh(new THREE.PlaneGeometry(40,22),new THREE.MeshStandardMaterial({color:0x0d110e,roughness:1,metalness:0}));backWall.position.set(0,.7,-4.6);s.add(backWall);
+
+function noiseCanvas(w,h,power){var c=document.createElement('canvas');c.width=w;c.height=h;var ctx=c.getContext('2d'),img=ctx.createImageData(w,h);for(var i=0;i<img.data.length;i+=4){var v=120+Math.random()*135;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255}ctx.putImageData(img,0,0);if(power){ctx.globalAlpha=power;for(var y=0;y<h;y+=8){ctx.fillStyle='rgba(0,0,0,.08)';ctx.fillRect(0,y,w,2)}}return c}
+var steelTex=new THREE.CanvasTexture(noiseCanvas(256,256,.12));steelTex.wrapS=steelTex.wrapT=THREE.RepeatWrapping;steelTex.repeat.set(2,2);
+var woodCanvas=document.createElement('canvas');woodCanvas.width=512;woodCanvas.height=128;var wx=woodCanvas.getContext('2d');wx.fillStyle='#5d3a1b';wx.fillRect(0,0,512,128);for(var i=0;i<180;i++){wx.strokeStyle='rgba('+(i%2?'55,24,8':'150,94,46')+','+(.12+Math.random()*.18)+')';wx.lineWidth=1+Math.random()*2;wx.beginPath();var y=Math.random()*128;wx.moveTo(0,y);wx.bezierCurveTo(150,y+Math.random()*22-11,360,y+Math.random()*20-10,512,y+Math.random()*16-8);wx.stroke()}
+var woodTex=new THREE.CanvasTexture(woodCanvas);woodTex.wrapS=woodTex.wrapT=THREE.RepeatWrapping;woodTex.repeat.set(1.2,1);woodTex.encoding=THREE.sRGBEncoding;
+
+var steel=new THREE.MeshPhysicalMaterial({color:0x373c40,metalness:1,roughness:.32,clearcoat:.08,clearcoatRoughness:.3,map:steelTex});
+var darkSteel=new THREE.MeshPhysicalMaterial({color:0x1c1f22,metalness:1,roughness:.45,clearcoat:.05});
+var gold=new THREE.MeshPhysicalMaterial({color:0xc8a54e,metalness:1,roughness:.22,clearcoat:.16,clearcoatRoughness:.15});
+var green=new THREE.MeshPhysicalMaterial({color:0x40573e,metalness:.55,roughness:.55,clearcoat:.03});
+var leather=new THREE.MeshStandardMaterial({color:0x3a2313,roughness:.9,metalness:0});
+var wood=new THREE.MeshStandardMaterial({map:woodTex,color:0x9c7246,roughness:.62,metalness:.05});
+
+function box(w,h,d,m,px,py,pz,rx,ry,rz){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(px||0,py||0,pz||0);o.rotation.set(rx||0,ry||0,rz||0);o.castShadow=!reduced;o.receiveShadow=!reduced;return o}
+function cyl(rt,rb,len,m,px,py,pz,rx,ry,rz,seg){var o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,len,seg||18),m);o.position.set(px||0,py||0,pz||0);o.rotation.set(rx||0,ry||0,rz||0);o.castShadow=!reduced;o.receiveShadow=!reduced;return o}
+
+var shield=new THREE.Group();
+var sh=new THREE.Shape();sh.moveTo(-1.22,1.55);sh.lineTo(1.22,1.55);sh.lineTo(1.22,.05);sh.quadraticCurveTo(1.18,-1.48,0,-2.05);sh.quadraticCurveTo(-1.18,-1.48,-1.22,.05);sh.lineTo(-1.22,1.55);
+var outer=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.18,bevelEnabled:true,bevelSize:.085,bevelThickness:.08,bevelSegments:5}),gold);
+var inner=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.08,bevelEnabled:true,bevelSize:.035,bevelThickness:.03,bevelSegments:3}),green);inner.scale.set(.87,.87,1);inner.position.set(0,-.02,.18);
+var boss=new THREE.Mesh(new THREE.CylinderGeometry(.18,.24,.22,32),gold);boss.rotation.x=Math.PI/2;boss.position.set(0,.18,.31);
+var bandH=box(1.55,.1,.07,gold,0,.18,.28,0,0,.13);var bandV=box(.1,1.66,.07,gold,0,.14,.28,0,0,.13);
+var emblemShape=new THREE.Shape();for(var i=0;i<10;i++){var a=Math.PI/2+i*Math.PI/5,rr=i%2?.17:.45;i?emblemShape.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):emblemShape.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}
+var emblem=new THREE.Mesh(new THREE.ExtrudeGeometry(emblemShape,{depth:.045,bevelEnabled:true,bevelSize:.014,bevelThickness:.012,bevelSegments:2}),gold);emblem.position.set(0,.68,.29);
+var wreath=new THREE.Group();for(var i=0;i<16;i++){var leaf=box(.07,.19,.03,gold,0,0,0,0,0,.45);var holder=new THREE.Group();holder.add(leaf);var ang=(-1.08+i*(2.16/15));holder.position.set(Math.cos(ang)*.82,Math.sin(ang)*.9-.05,.29);holder.rotation.z=ang+(Math.PI/2);wreath.add(holder)}
+shield.add(outer,inner,boss,bandH,bandV,emblem,wreath);shield.scale.setScalar(.001);shield.position.y=.12;s.add(shield);
+
+function rifle(sign){
+  var g=new THREE.Group();
+  g.add(box(1.62,.2,.15,darkSteel,0,0,0));
+  g.add(box(1.28,.07,.12,steel,.02,.15,0));
+  g.add(cyl(.036,.032,1.16,steel,1.26,.04,0,0,0,Math.PI/2));
+  g.add(cyl(.026,.024,.94,steel,1.06,.12,0,0,0,Math.PI/2));
+  g.add(cyl(.05,.045,.16,darkSteel,1.86,.04,0,0,0,Math.PI/2));
+  g.add(box(.09,.18,.08,darkSteel,1.7,.1,0));
+  g.add(box(.78,.16,.18,wood,.86,-.03,0));
+  g.add(box(.58,.055,.16,wood,.88,.11,0));
+  g.add(box(.18,.12,.14,darkSteel,-.16,-.03,0,0,0,.18));
+  g.add(box(.11,.38,.12,wood,-.37,-.27,0,0,0,.36));
+  g.add(box(.94,.18,.11,wood,-1.16,-.03,0,0,0,-.11));
+  g.add(box(.08,.28,.12,steel,-1.56,-.06,0,0,0,.02));
+  var magShape=new THREE.Shape();magShape.moveTo(0,.02);magShape.lineTo(.22,.02);magShape.quadraticCurveTo(.29,-.24,.46,-.63);magShape.lineTo(.27,-.72);magShape.quadraticCurveTo(.05,-.35,0,.02);
+  var mag=new THREE.Mesh(new THREE.ExtrudeGeometry(magShape,{depth:.12,bevelEnabled:false}),darkSteel);mag.position.set(.14,-.1,-.06);mag.castShadow=!reduced;g.add(mag);
+  var trigger=new THREE.Mesh(new THREE.TorusGeometry(.05,.008,10,24,Math.PI),steel);trigger.rotation.z=Math.PI/2;trigger.position.set(-.02,-.09,0);g.add(trigger);
+  var strap=new THREE.Mesh(new THREE.TorusGeometry(.11,.012,8,22,Math.PI),leather);strap.rotation.set(Math.PI/2,0,0);strap.position.set(-1.56,-.12,.02);g.add(strap);
+  var grp=new THREE.Group();grp.add(g);grp.userData.inner=g;grp.userData.sign=sign;return grp;
+}
+var A=rifle(1),B=rifle(-1);s.add(A,B);
+var targets={A:{from:new THREE.Vector3(-12.5,3.8,6),to:new THREE.Vector3(.22,.18,.62),rz:Math.PI/4.55},B:{from:new THREE.Vector3(12.5,-3.2,6.4),to:new THREE.Vector3(-.08,.05,.88),rz:-Math.PI/4.55}};
+
+var smokeGeo=new THREE.PlaneGeometry(6.5,6.5),smokes=[];
+for(var i=0;i<5;i++){var m=new THREE.Mesh(smokeGeo,new THREE.MeshBasicMaterial({color:0xdcc9a1,transparent:true,opacity:.05,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));m.position.set((i-2)*1.4,.4+Math.random()*.8,-1.4-i*.2);m.rotation.z=Math.random()*6.283;m.userData={phase:Math.random()*6.283,baseX:m.position.x,baseY:m.position.y};s.add(m);smokes.push(m)}
+
+var dustN=reduced?22:60,dPos=new Float32Array(dustN*3),dVel=[];for(var i=0;i<dustN;i++){dPos[i*3]=(Math.random()-.5)*6;dPos[i*3+1]=-1+Math.random()*4;dPos[i*3+2]=-1+Math.random()*5;dVel.push(.002+Math.random()*.01)}
+var dustG=new THREE.BufferGeometry();dustG.setAttribute('position',new THREE.BufferAttribute(dPos,3));var dust=new THREE.Points(dustG,new THREE.PointsMaterial({color:0xd7d2b8,size:.06,transparent:true,opacity:.26,depthWrite:false}));s.add(dust);
+
+var sparkN=reduced?28:90,sparkPos=new Float32Array(sparkN*3),sparkVel=[];for(var i=0;i<sparkN;i++)sparkVel.push(new THREE.Vector3());
+var sparkG=new THREE.BufferGeometry();sparkG.setAttribute('position',new THREE.BufferAttribute(sparkPos,3));
+var sparks=new THREE.Points(sparkG,new THREE.PointsMaterial({color:0xffc16b,size:.095,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));s.add(sparks);
+var ring=new THREE.Mesh(new THREE.RingGeometry(.86,1.02,64),new THREE.MeshBasicMaterial({color:0xf1cc81,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));ring.position.set(0,.26,1.1);ring.rotation.x=-.15;s.add(ring);
+
+function easeOut(t){return 1-Math.pow(1-t,4)}
+function smooth(a,b,t){return a+(b-a)*t}
+var t0=performance.now(),hit=false,hitT=0;
+if(reduced)setTimeout(function(){document.getElementById('welcome').classList.add('on')},250);
+function burst(){flash.intensity=10;for(var i=0;i<sparkN;i++){var a=Math.random()*6.283,b=(Math.random()-.5)*1.45,v=2.5+Math.random()*5;sparkVel[i].set(Math.cos(a)*Math.cos(b)*v,Math.sin(b)*v+1.2,Math.sin(a)*Math.cos(b)*v*.68);sparkPos[i*3]=0;sparkPos[i*3+1]=.28;sparkPos[i*3+2]=1.05}sparks.material.opacity=1;ring.material.opacity=.8;ring.scale.setScalar(1)}
+function frame(){raf=requestAnimationFrame(frame);var t=(performance.now()-t0)/1000;var introPhase=Math.min(t/1.4,1),shieldIn=easeOut(introPhase);
+var z=cam.userData.baseZ-smooth(0,.72,Math.min(t/4,1));cam.position.set(Math.sin(t*.28)*.28,cam.userData.baseY+Math.sin(t*.42)*.06,z);cam.lookAt(0,.18,.12);
+shield.scale.setScalar(Math.max(.001,shieldIn));shield.rotation.y=(1-shieldIn)*Math.PI*1.25+Math.sin(t*.7)*.045;shield.rotation.x=Math.sin(t*.45)*.03;
+shield.position.y=.12+(1-shieldIn)*.65;
+var k=reduced?1:Math.min(Math.max((t-.55)/2.2,0),1),e=easeOut(k),u=1-e;
+[['A',A,1],['B',B,-1]].forEach(function(item){var o=item[1],cfg=targets[item[0]],sg=item[2];o.position.lerpVectors(cfg.from,cfg.to,e);o.position.y+=Math.sin(k*Math.PI)*(.62*sg);o.rotation.z=cfg.rz*e+u*sg*1.1;o.rotation.y=u*sg*.95;o.rotation.x=u*sg*.16+Math.sin(t*.9+sg)*.02;o.userData.inner.rotation.x=u*sg*8;});
+for(var i=0;i<smokes.length;i++){var m=smokes[i],ph=t*.18+m.userData.phase;m.position.x=m.userData.baseX+Math.sin(ph)*.26;m.position.y=m.userData.baseY+Math.cos(ph*.7)*.18;m.rotation.z+=.0016;m.material.opacity=.035+.018*Math.sin(ph*1.4)}
+var arr=dustG.attributes.position.array;for(var i=0;i<dustN;i++){arr[i*3+1]+=dVel[i];if(arr[i*3+1]>2.9){arr[i*3]=(Math.random()-.5)*6;arr[i*3+1]=-1;arr[i*3+2]=-1+Math.random()*5}}dustG.attributes.position.needsUpdate=true;
+if(k>=1&&!hit){hit=true;hitT=t;document.getElementById('welcome').classList.add('on');burst()}
+if(hit){var h=t-hitT,dt=.016;flash.intensity=Math.max(0,10*Math.exp(-h*5.4));var shake=Math.exp(-h*4.8)*.08;cam.position.x+=Math.sin(t*72)*shake;cam.position.y+=Math.cos(t*66)*shake;for(var i=0;i<sparkN;i++){sparkVel[i].y-=6*dt;sparkPos[i*3]+=sparkVel[i].x*dt;sparkPos[i*3+1]+=sparkVel[i].y*dt;sparkPos[i*3+2]+=sparkVel[i].z*dt}sparkG.attributes.position.needsUpdate=true;sparks.material.opacity=Math.max(0,1-h/1.35);ring.scale.setScalar(1+h*4.8);ring.material.opacity=Math.max(0,.8-h*1.4)}
+ r.render(s,cam)}
+frame();
+})();
+// forest + casings
+(function(){
+var c=document.getElementById('bg'),x=c.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),fo=document.createElement('canvas'),cas=[],on=false,sp=0,last=performance.now(),red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+window.startCasings=function(){on=true};
+function pine(g,px,base,h,w,col){g.fillStyle=col;for(var i=0;i<6;i++){var y=base-h+i*h*.16,ww=w*(.25+i*.16);g.beginPath();g.moveTo(px,y);g.lineTo(px+ww,y+h*.26);g.lineTo(px-ww,y+h*.26);g.fill()}g.fillRect(px-w*.05,base-h*.15,w*.1,h*.15)}
+function build(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);fo.width=W;fo.height=H;var g=fo.getContext('2d');
+var sk=g.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#0a1018');sk.addColorStop(.55,'#1c2a2a');sk.addColorStop(1,'#243326');g.fillStyle=sk;g.fillRect(0,0,W,H);
+var m=g.createRadialGradient(W*.75,H*.18,5,W*.75,H*.18,H*.4);m.addColorStop(0,'rgba(235,240,220,.5)');m.addColorStop(.15,'rgba(200,215,200,.15)');m.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=m;g.fillRect(0,0,W,H);
+var L=[['#16241a',.5,.30,34,.72],['#0f1a12',.62,.38,46,.84],['#080e09',.78,.5,64,.96]];
+L.forEach(function(l){for(var px=-20;px<W+40;px+=l[3]*(.6+Math.random()*.6)){pine(g,px,H*l[4]+Math.random()*20,H*l[2]*(.7+Math.random()*.5),l[3]*(.8+Math.random()*.5),l[0])}});
+g.fillStyle='#050805';g.fillRect(0,H*.95,W,H*.05)}
+build();addEventListener('resize',build);
+function spawn(){var gy=H*(.9+Math.random()*.08);cas.push({x:Math.random()*W,y:-20,vx:(Math.random()-.5)*1.2,vy:1+Math.random()*2,a:Math.random()*6.28,va:(Math.random()-.5)*.35,gy:gy,b:0,rest:0,s:.8+Math.random()*.6})}
+function draw(o){x.save();x.translate(o.x,o.y);x.rotate(o.a);x.scale(o.s,o.s);x.globalAlpha=Math.max(0,1-o.rest/7);
+var g=x.createLinearGradient(0,-3,0,3);g.addColorStop(0,'#f2d37a');g.addColorStop(.5,'#b8892b');g.addColorStop(1,'#6e4d12');x.fillStyle=g;
+x.beginPath();x.moveTo(-7,-3);x.lineTo(4,-2.4);x.lineTo(7,-1.4);x.lineTo(7,1.4);x.lineTo(4,2.4);x.lineTo(-7,3);x.closePath();x.fill();
+x.fillStyle='#4a3208';x.beginPath();x.ellipse(-7,0,1,3,0,0,6.28);x.fill();x.fillStyle='rgba(255,255,255,.55)';x.fillRect(-5,-2.2,9,.8);x.restore()}
+function loop(now){requestAnimationFrame(loop);var dt=Math.min((now-last)/16.7,3);last=now;
+x.globalAlpha=1;x.drawImage(fo,0,0);
+var f=x.createLinearGradient(0,H*.55,0,H);f.addColorStop(0,'rgba(180,200,190,0)');f.addColorStop(1,'rgba(160,180,170,'+(.1+.05*Math.sin(now/3000))+')');x.fillStyle=f;x.fillRect(0,H*.55,W,H*.45);
+if(on){sp+=dt*(red?.4:1);if(sp>9&&cas.length<80){sp=0;spawn()}}
+for(var i=cas.length-1;i>=0;i--){var o=cas[i];
+if(!o.rest){o.vy+=.28*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.a+=o.va*dt;if(o.y>=o.gy){o.y=o.gy;if(o.b<3&&o.vy>1){o.vy=-o.vy*.4;o.vx*=.6;o.va*=.5;o.b++}else{o.vy=0;o.vx=0;o.va=0;o.rest=.01}}}else{o.rest+=dt/60;if(o.rest>7){cas.splice(i,1);continue}}
+draw(o)}}
+requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+// search
+$('q').oninput=function(){var v=this.value.toLowerCase();document.querySelectorAll('main details,main .card').forEach(function(e){e.classList.toggle('hide',!!v&&e.textContent.toLowerCase().indexOf(v)<0&&!e.querySelector('input,textarea'))});if(v)document.querySelectorAll('main details').forEach(function(d){d.open=d.textContent.toLowerCase().indexOf(v)>=0})};
+// calc
+function n(i){return parseFloat($(i).value)||0}
+function fmt(x){return Math.round(x).toLocaleString('ru-RU')+' ₽'}
+function calc(){var m=n('c1')+n('c2')*n('c3'),y=m*n('c4')+n('c5'),ex=n('c6')*n('c4');
+$('cr').innerHTML='В месяц: '+fmt(m)+'<br>За весь срок: '+fmt(y)+'<br>Расходы семьи за срок: '+fmt(ex)+'<br>Остаток: '+fmt(y-ex)}
+['c1','c2','c3','c4','c5','c6'].forEach(function(i){$(i).oninput=calc});calc();
+// docs
+var D={
+k:{i:'🏦',t:'Кредитные каникулы',d:'Отсрочка платежей по кредиту',l5:'Банк (название)',h5:'Название из кредитного договора или приложения банка. Адрес банка на его сайте в разделе «Контакты».',l6:'Номер кредитного договора',h6:'Шапка кредитного договора или карточка кредита в приложении банка.',w:'В приложении банка, в отделении или письмом на юридический адрес банка.',a:['Справка из части или копия контракта','Копия паспорта','Копия кредитного договора'],x:'Условия и сроки каникул зависят от вида кредита: уточните в банке.'},
+v:{i:'🎖',t:'Удостоверение ветерана',d:'Статус ветерана боевых действий',l5:'Орган соцзащиты (название)',h5:'Орган социальной защиты по месту жительства. Название и адрес найдите на Госуслугах или через МФЦ.',l6:'Номер в/ч и должность',h6:'Контракт, справка из части, выписки из приказов, военный билет.',w:'В соцзащиту по месту жительства, через МФЦ или Госуслуги.',a:['Паспорт','Документы об участии: справка части, выписки из приказов','Фото для удостоверения'],x:'Точный перечень документов уточните в вашем регионе.'},
+d:{i:'📜',t:'Доверенность',d:'Чтобы семья вела дела за вас',l5:'ФИО доверенного лица',h5:'Кого вы уполномочиваете: лучше супруга(у) или близкого родственника. Полностью, как в паспорте.',l6:'Паспорт доверенного лица',h6:'Серия и номер паспорта этого человека.',w:'Заверяет нотариус. Доверенности военнослужащих приравниваются к нотариальным, если их удостоверил командир части.',a:['Паспорта доверителя и доверенного','Список полномочий (банк, выплаты, документы)'],x:'Это черновик: срок и полномочия уточните у нотариуса или в штабе.'},
+r:{i:'🪖',t:'Рапорт командиру',d:'Отпуск, лечение, иные вопросы',l5:'ФИО и должность командира',h5:'Спросите в подразделении или посмотрите в приказе. Рапорт подаётся по команде.',l6:'Номер в/ч',h6:'Контракт, справка из части, военный билет.',w:'Командиру по команде. Копию рапорта с отметкой о принятии оставьте у себя.',a:['Медицинские документы (если лечение)','Подтверждающие справки'],x:'Укажите в рапорте причину и приложите документы.'}},cur='k';
+function F(i){return $(i).value||'__________'}
+function body(){var d=new Date().toLocaleDateString('ru-RU'),hd='Кому: '+F('f5')+'\nОт: '+F('f1')+', '+F('f2')+' г.р.\nАдрес: '+F('f3')+'\nПаспорт: '+F('f4')+'\n\n',sg='\n\nДата: '+d+'    Подпись: ________';
+return {k:hd+'ЗАЯВЛЕНИЕ\nо предоставлении кредитных каникул\n\nЯ, '+F('f1')+', являюсь военнослужащим, участвующим в специальной военной операции. Прошу предоставить отсрочку (каникулы) по кредитному договору № '+F('f6')+' в соответствии с действующим законодательством. Подтверждающие документы прилагаю.'+sg,
+v:hd+'ЗАЯВЛЕНИЕ\nо выдаче удостоверения ветерана боевых действий\n\nПрошу выдать мне удостоверение ветерана боевых действий. Участвовал(а) в боевых действиях в составе: '+F('f6')+'. Прилагаю: копию паспорта, документы об участии, фотографию.'+sg,
+d:'ДОВЕРЕННОСТЬ (черновик)\n\nЯ, '+F('f1')+', '+F('f2')+' г.р., паспорт '+F('f4')+', зарегистрированный по адресу: '+F('f3')+', уполномочиваю '+F('f5')+' (паспорт '+F('f6')+') представлять мои интересы в банках, государственных органах и организациях, получать выплаты и документы, оплачивать услуги, подавать и получать заявления. Срок действия: ________.'+sg,
+r:'Командиру: '+F('f5')+'\nв/ч '+F('f6')+'\nот '+F('f1')+'\n\nРАПОРТ\n\nПрошу предоставить мне отпуск / направить на лечение по причине: __________. Подтверждающие документы прилагаю.'+sg}[cur]}
+function gen(){$('out').value=body()}
+function pick(k){cur=k;var o=D[k];document.querySelectorAll('#dpick button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
+$('l5').textContent=o.l5;$('h5').textContent=o.h5;$('l6').textContent=o.l6;$('h6').textContent=o.h6;
+$('dinfo').innerHTML='<b>Куда подавать:</b> '+o.w+'<br><b>Что приложить:</b><ul>'+o.a.map(function(z){return'<li>'+z+'</li>'}).join('')+'</ul>'+o.x;gen()}
+Object.keys(D).forEach(function(k){var b=document.createElement('button');b.dataset.k=k;b.innerHTML='<i>'+D[k].i+'</i><b>'+D[k].t+'</b><span>'+D[k].d+'</span>';b.onclick=function(){pick(k)};$('dpick').appendChild(b)});
+['f1','f2','f3','f4','f5','f6'].forEach(function(i){$(i).oninput=gen});pick('k');
+$('cp').onclick=function(){$('out').select();try{navigator.clipboard.writeText($('out').value)}catch(e){document.execCommand('copy')}var s=this;s.textContent='Скопировано';setTimeout(function(){s.textContent='Копировать текст'},1500)};
+// checklist
+var items=['Медкомиссия пройдена, диагнозы записаны','Контракт прочитан, копия есть','Доверенность оформлена','Кредиты и алименты урегулированы','Копии приказов и справок сохранены','Контакты командира и военкомата у семьи','Доступ семьи к Госуслугам и счетам настроен','Страховка и выплаты проверены'],st={};
+try{st=JSON.parse(localStorage.getItem('svo_cl')||'{}')}catch(e){}
+items.forEach(function(t,i){var l=document.createElement('label');l.style.cssText='display:flex;gap:10px;align-items:center;margin:8px 0;color:var(--tx);font-size:15px';
+var c=document.createElement('input');c.type='checkbox';c.style.cssText='width:20px;margin:0';c.checked=!!st[i];
+c.onchange=function(){st[i]=c.checked;try{localStorage.setItem('svo_cl',JSON.stringify(st))}catch(e){}};
+l.appendChild(c);l.appendChild(document.createTextNode(t));$('cl').appendChild(l)});
+})();
+</script>
+<script>
+(async function(){
+var $=function(i){return document.getElementById(i)},SAMPLES=[],S=null,blob=null;
+var g=$('gal');
+if(!SAMPLES.length)g.innerHTML='<div class="info">Пока нет одобренных образцов. Станьте первым: проверьте фото выше и передайте модератору.</div>';
+try{if(window.claude&&claude.use)S=await claude.use('sample')}catch(e){}
+if(!S){$('sb').style.display='none';$('sn').textContent='Автоматическая проверка недоступна в этом окне просмотра. Передайте фото модератору напрямую.'}
+else $('sn').textContent='Проверка выполняется на вашем аккаунте Claude; при первом запуске будет запрос разрешения.';
+function shrink(f){return new Promise(function(res,rej){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);$('sp').src=c.toDataURL('image/jpeg',.7);$('sp').style.display='block';c.toBlob(function(b){b?res(b):rej()},'image/jpeg',.85)};im.onerror=rej;im.src=rd.result};rd.onerror=rej;rd.readAsDataURL(f)})}
+$('sf').onchange=function(){blob=null;$('sr').style.display='none';if(this.files[0])shrink(this.files[0]).then(function(b){blob=b}).catch(function(){$('sn').textContent='Не удалось прочитать изображение.'})};
+var ERR={not_granted:'Вы не разрешили проверку.',rate_limited:'Слишком много запросов, попробуйте позже.',images_unavailable:'Отправка изображений недоступна.',cancelled:'Отменено.'};
+$('sb').onclick=async function(){
+if(!blob){$('sn').textContent='Сначала выберите фото.';return}
+var b=this,r=$('sr');b.disabled=true;r.style.display='block';r.textContent='Проверяю…';
+var prompt='Ты модератор справочника для военнослужащих. На фото должен быть ПУСТОЙ бланк или образец заявления от банка, МФЦ, соцзащиты, военкомата или воинской части. Оцени снимок и верни ТОЛЬКО JSON без пояснений и без markdown: {"is_form":bool,"is_blank":bool,"personal_data_visible":bool,"legible":bool,"signs_of_editing":bool,"organization":"строка или пусто","form_title":"строка или пусто","verdict":"ok"|"review"|"reject","reasons":["короткие причины на русском"],"caption":"подпись к образцу на русском в одну строку"}. verdict=reject если это не бланк, видны личные данные, или снимок нечитаем. verdict=review если есть сомнения, например следы редактирования или неясная организация. Ничего не выдумывай: если не видно, пиши пусто.';
+try{var d=await S.json(prompt,{images:[blob],modelTier:'default'});
+var L={ok:'✅ Подходит. Передайте модератору.',review:'⚠️ Нужна проверка модератором.',reject:'⛔ Не подходит.'};
+r.textContent='';var t=document.createElement('div');t.style.fontWeight='700';t.textContent=L[d.verdict]||'Результат неопределён';r.appendChild(t);
+var ul=document.createElement('ul');(d.reasons||[]).forEach(function(z){var li=document.createElement('li');li.textContent=z;ul.appendChild(li)});r.appendChild(ul);
+if(d.personal_data_visible){var w=document.createElement('div');w.textContent='На фото видны личные данные. Закройте их и переснимите.';r.appendChild(w)}
+if(d.caption){var c=document.createElement('div');c.style.marginTop='8px';c.textContent='Подпись: '+d.caption;r.appendChild(c)}
+}catch(e){r.textContent=ERR[e&&e.code]||'Проверка не удалась. Попробуйте ещё раз или передайте фото модератору.'}
+b.disabled=false}
+})();
+</script>
+</body>
+</html>
